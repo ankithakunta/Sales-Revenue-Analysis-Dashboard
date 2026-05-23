@@ -1,0 +1,88 @@
+Date,Product,Category,Region,Units,Revenue,Cost,Salesperson
+2024-01-03,Laptop Pro X,Electronics,North,12,23988,14400,Alice Johnson
+2024-01-05,Smart Watch,Electronics,South,25,12475,7500,Bob Smith
+2024-01-07,Office Chair,Furniture,East,8,3192,1920,Carol White
+2024-01-09,Wireless Headphones,Electronics,West,30,8970,5400,David Lee
+2024-01-11,Standing Desk,Furniture,North,5,4995,3000,Alice Johnson
+2024-01-13,Tablet Pro,Electronics,South,18,14382,8640,Bob Smith
+2024-01-15,Ergonomic Mouse,Accessories,East,45,2205,1350,Carol White
+2024-01-17,Monitor 4K,Electronics,West,10,8990,5400,David Lee
+2024-01-19,Keyboard Mech,Accessories,North,35,5250,3150,Alice Johnson
+2024-01-21,Coffee Maker,Appliances,South,20,3980,2400,Bob Smith
+2024-01-23,Air Purifier,Appliances,East,12,4788,2880,Carol White
+2024-01-25,Webcam HD,Accessories,West,28,2772,1680,David Lee
+2024-01-27,Laptop Pro X,Electronics,North,9,17991,10800,Alice Johnson
+2024-01-29,Smart Watch,Electronics,South,15,7485,4500,Bob Smith
+2024-02-02,Office Chair,Furniture,East,11,4389,2640,Carol White
+2024-02-04,Wireless Headphones,Electronics,West,22,6578,3960,David Lee
+2024-02-06,Standing Desk,Furniture,North,7,6993,4200,Alice Johnson
+2024-02-08,Tablet Pro,Electronics,South,14,11186,6720,Bob Smith
+2024-02-10,Ergonomic Mouse,Accessories,East,50,2450,1500,Carol White
+2024-02-12,Monitor 4K,Electronics,West,8,7192,4320,David Lee
+2024-02-14,Keyboard Mech,Accessories,North,42,6300,3780,Alice Johnson
+2024-02-16,Coffee Maker,Appliances,South,25,4975,3000,Bob Smith
+2024-02-18,Air Purifier,Appliances,East,15,5985,3600,Carol White
+2024-02-20,Webcam HD,Accessories,West,33,3267,1980,David Lee
+2024-02-22,Laptop Pro X,Electronics,North,14,27986,16800,Alice Johnson
+2024-02-24,Smart Watch,Electronics,South,20,9980,6000,Bob Smith
+2024-02-26,Tablet Pro,Electronics,East,16,12784,7680,Carol White
+2024-02-28,Monitor 4K,Electronics,West,12,10788,6480,David Lee
+2024-03-02,Office Chair,Furniture,North,9,3591,2160,Alice Johnson
+2024-03-04,Standing Desk,Furniture,South,6,5994,3600,Bob Smith
+2024-03-06,Ergonomic Mouse,Accessories,East,55,2695,1650,Carol White
+2024-03-08,Keyboard Mech,Accessories,West,48,7200,4320,David Lee
+2024-03-10,Coffee Maker,Appliances,North,30,5970,3600,Alice Johnson
+2024-03-12,Air Purifier,Appliances,South,18,7182,4320,Bob Smith
+2024-03-14,Webcam HD,Accessories,East,40,3960,2400,Carol White
+2024-03-16,Laptop Pro X,Electronics,West,11,21989,13200,David Lee
+2024-03-18,Smart Watch,Electronics,North,28,13972,8400,Alice Johnson
+2024-03-20,Wireless Headphones,Electronics,South,35,10465,6300,Bob Smith
+2024-03-22,Tablet Pro,Electronics,East,20,15980,9600,Carol White
+2024-03-24,Monitor 4K,Electronics,West,15,13485,8100,David Lee
+2024-03-26,Office Chair,Furniture,North,13,5187,3120,Alice Johnson
+2024-03-28,Standing Desk,Furniture,South,8,7992,4800,Bob Smith
+2024-04-01,Laptop Pro X,Electronics,East,16,31984,19200,Carol White
+2024-04-03,Smart Watch,Electronics,West,22,10978,6600,David Lee
+2024-04-05,Ergonomic Mouse,Accessories,North,60,2940,1800,Alice Johnson
+2024-04-07,Keyboard Mech,Accessories,South,52,7800,4680,Bob Smith
+2024-04-09,Coffee Maker,Appliances,East,28,5572,3360,Carol White
+2024-04-11,Air Purifier,Appliances,West,20,7980,4800,David Lee
+2024-04-13,Webcam HD,Accessories,North,45,4455,2700,Alice Johnson
+2024-04-15,Wireless Headphones,Electronics,South,40,11960,7200,Bob Smith
+2024-04-17,Tablet Pro,Electronics,East,22,17578,10560,Carol White
+2024-04-19,Monitor 4K,Electronics,West,18,16182,9720,David Lee
+2024-04-21,Office Chair,Furniture,North,15,5985,3600,Alice Johnson
+2024-04-23,Standing Desk,Furniture,South,10,9990,6000,Bob Smith
+2024-04-25,Laptop Pro X,Electronics,East,13,25987,15600,Carol White
+2024-04-27,Smart Watch,Electronics,West,18,8982,5400,David Lee
+2024-04-29,Wireless Headphones,Electronics,North,32,9568,5760,Alice Johnson
+2024-05-01,Ergonomic Mouse,Accessories,South,65,3185,1950,Bob Smith
+2024-05-03,Keyboard Mech,Accessories,East,55,8250,4950,Carol White
+2024-05-05,Coffee Maker,Appliances,West,35,6965,4200,David Lee
+2024-05-07,Air Purifier,Appliances,North,22,8778,5280,Alice Johnson
+2024-05-09,Webcam HD,Accessories,South,50,4950,3000,Bob Smith
+2024-05-11,Tablet Pro,Electronics,East,25,19975,12000,Carol White
+2024-05-13,Monitor 4K,Electronics,West,20,17980,10800,David Lee
+2024-05-15,Office Chair,Furniture,North,18,7182,4320,Alice Johnson
+2024-05-17,Standing Desk,Furniture,South,12,11988,7200,Bob Smith
+2024-05-19,Laptop Pro X,Electronics,East,18,35982,21600,Carol White
+2024-05-21,Smart Watch,Electronics,West,25,12475,7500,David Lee
+2024-05-23,Wireless Headphones,Electronics,North,38,11362,6840,Alice Johnson
+2024-05-25,Ergonomic Mouse,Accessories,South,70,3430,2100,Bob Smith
+2024-05-27,Keyboard Mech,Accessories,East,60,9000,5400,Carol White
+2024-05-29,Coffee Maker,Appliances,West,40,7960,4800,David Lee
+2024-06-01,Air Purifier,Appliances,North,25,9975,6000,Alice Johnson
+2024-06-03,Webcam HD,Accessories,South,55,5445,3300,Bob Smith
+2024-06-05,Tablet Pro,Electronics,East,28,22372,13440,Carol White
+2024-06-07,Monitor 4K,Electronics,West,22,19778,11880,David Lee
+2024-06-09,Office Chair,Furniture,North,20,7980,4800,Alice Johnson
+2024-06-11,Standing Desk,Furniture,South,14,13986,8400,Bob Smith
+2024-06-13,Laptop Pro X,Electronics,East,20,39980,24000,Carol White
+2024-06-15,Smart Watch,Electronics,West,30,14970,9000,David Lee
+2024-06-17,Wireless Headphones,Electronics,North,45,13455,8100,Alice Johnson
+2024-06-19,Ergonomic Mouse,Accessories,South,75,3675,2250,Bob Smith
+2024-06-21,Keyboard Mech,Accessories,East,65,9750,5850,Carol White
+2024-06-23,Coffee Maker,Appliances,West,45,8955,5400,David Lee
+2024-06-25,Air Purifier,Appliances,North,28,11172,6720,Alice Johnson
+2024-06-27,Webcam HD,Accessories,South,60,5940,3600,Bob Smith
+2024-06-29,Tablet Pro,Electronics,East,30,23970,14400,Carol White

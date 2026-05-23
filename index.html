@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales & Revenue Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS for Excel parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- ── LOADING OVERLAY ── -->
+<div class="loading-overlay" id="loading-overlay">
+  <div style="font-size:28px">📊</div>
+  <div class="loading-text" id="loading-text">INITIALIZING DASHBOARD</div>
+  <div class="loading-bar"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
+</div>
+
+<div class="app-wrapper">
+
+  <!-- ── HEADER ── -->
+  <header>
+    <div class="logo">
+      <div class="logo-icon">📈</div>
+      <div class="logo-text">Revenue<span>IQ</span></div>
+    </div>
+    <div class="header-right">
+      <div class="header-tag">ANALYTICS v1.0</div>
+      <div id="last-updated"></div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── IMPORT SECTION ── -->
+    <div class="import-section">
+      <div class="import-header">
+        <span class="import-label">Data Source</span>
+        <div class="import-actions">
+          <label class="btn btn-primary" style="cursor:pointer">
+            📁 Import CSV / Excel
+            <input type="file" id="file-input" accept=".csv,.xlsx,.xls" style="display:none" />
+          </label>
+          <button class="btn btn-secondary" id="btn-sample">🔄 Load Sample Data</button>
+          <button class="btn btn-ghost" id="btn-export">⬇ Export Filtered CSV</button>
+        </div>
+        <div class="import-status" id="import-status" style="display:none">
+          <div class="status-dot"></div>
+          <span id="import-status-text"></span>
+        </div>
+      </div>
+      <div style="font-size:11px;color:var(--text-muted);font-family:'JetBrains Mono',monospace;">
+        Supported formats: CSV, XLSX, XLS &nbsp;·&nbsp; Expected columns: Date, Product, Category, Region, Units, Revenue, Cost, Salesperson
+      </div>
+    </div>
+
+    <!-- ── FILTERS BAR ── -->
+    <div class="filters-bar">
+      <span class="filter-label">Filters</span>
+
+      <div class="filter-group">
+        <span class="filter-label" style="font-size:10px">From</span>
+        <input type="date" id="filter-date-from" />
+      </div>
+      <div class="filter-group">
+        <span class="filter-label" style="font-size:10px">To</span>
+        <input type="date" id="filter-date-to" />
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-label" style="font-size:10px">Region</span>
+        <select id="filter-region"><option value="all">All</option></select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label" style="font-size:10px">Category</span>
+        <select id="filter-category"><option value="all">All</option></select>
+      </div>
+
+      <div class="filter-group">
+        <span class="filter-label" style="font-size:10px">Salesperson</span>
+        <select id="filter-salesperson"><option value="all">All</option></select>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search anything…" />
+      </div>
+
+      <button class="btn btn-ghost" id="btn-reset" style="margin-left:auto">✕ Reset</button>
+    </div>
+
+    <!-- ── KPI CARDS ── -->
+    <div class="kpi-grid">
+      <div class="kpi-card" data-accent="cyan">
+        <div class="kpi-icon">💰</div>
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" id="kpi-revenue">—</div>
+        <div class="kpi-change up">↑ All filtered data</div>
+      </div>
+      <div class="kpi-card" data-accent="green">
+        <div class="kpi-icon">📈</div>
+        <div class="kpi-label">Total Profit</div>
+        <div class="kpi-value" id="kpi-profit">—</div>
+        <div class="kpi-change up">Revenue − Cost</div>
+      </div>
+      <div class="kpi-card" data-accent="amber">
+        <div class="kpi-icon">📦</div>
+        <div class="kpi-label">Units Sold</div>
+        <div class="kpi-value" id="kpi-units">—</div>
+        <div class="kpi-change up">↑ Total units</div>
+      </div>
+      <div class="kpi-card" data-accent="purple">
+        <div class="kpi-icon">🧾</div>
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value" id="kpi-orders">—</div>
+        <div class="kpi-change up">Transactions</div>
+      </div>
+      <div class="kpi-card" data-accent="rose">
+        <div class="kpi-icon">🎯</div>
+        <div class="kpi-label">Avg Order Value</div>
+        <div class="kpi-value" id="kpi-avg-order">—</div>
+        <div class="kpi-change up">Revenue ÷ Orders</div>
+      </div>
+      <div class="kpi-card" data-accent="cyan">
+        <div class="kpi-icon">📊</div>
+        <div class="kpi-label">Profit Margin</div>
+        <div class="kpi-value" id="kpi-margin">—</div>
+        <div class="kpi-change up">Profit ÷ Revenue</div>
+      </div>
+    </div>
+
+    <!-- ── CHARTS ROW 1 ── -->
+    <div class="charts-grid">
+
+      <!-- Revenue Over Time -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue & Profit Over Time</div>
+            <div class="chart-subtitle">Monthly breakdown</div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#00d4ff"></div>Revenue</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>Profit</div>
+          </div>
+        </div>
+        <div style="height:260px;position:relative">
+          <canvas id="chart-revenue"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Doughnut -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue by Category</div>
+            <div class="chart-subtitle">Share of total</div>
+          </div>
+        </div>
+        <div style="height:260px;position:relative">
+          <canvas id="chart-category"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── CHARTS ROW 2 ── -->
+    <div class="charts-grid-bottom">
+
+      <!-- Region Bar -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Revenue by Region</div>
+            <div class="chart-subtitle">Revenue vs Profit</div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#7c3aed"></div>Revenue</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>Profit</div>
+          </div>
+        </div>
+        <div style="height:220px;position:relative">
+          <canvas id="chart-region"></canvas>
+        </div>
+      </div>
+
+      <!-- Salesperson Horizontal Bar -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Salesperson Performance</div>
+            <div class="chart-subtitle">Revenue generated</div>
+          </div>
+        </div>
+        <div style="height:220px;position:relative">
+          <canvas id="chart-salesperson"></canvas>
+        </div>
+      </div>
+
+      <!-- Units by Month -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Units Sold by Month</div>
+            <div class="chart-subtitle">Volume trend</div>
+          </div>
+        </div>
+        <div style="height:220px;position:relative">
+          <canvas id="chart-units"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── TOP PRODUCTS ── -->
+    <div class="chart-card" style="margin-bottom:16px">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Top Products by Revenue</div>
+          <div class="chart-subtitle">Ranked performance</div>
+        </div>
+      </div>
+      <div id="top-products"></div>
+    </div>
+
+    <!-- ── DATA TABLE ── -->
+    <div class="table-section">
+      <div class="table-header">
+        <div class="table-title">Transaction Records</div>
+        <div class="table-controls">
+          <div class="rows-per-page">
+            Rows:
+            <select id="rows-per-page">
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="Date">Date <span class="sort-icon">↕</span></th>
+              <th data-sort="Product">Product <span class="sort-icon">↕</span></th>
+              <th data-sort="Category">Category <span class="sort-icon">↕</span></th>
+              <th data-sort="Region">Region <span class="sort-icon">↕</span></th>
+              <th data-sort="Units">Units <span class="sort-icon">↕</span></th>
+              <th data-sort="Revenue">Revenue <span class="sort-icon">↕</span></th>
+              <th data-sort="">Profit (Margin)</th>
+              <th data-sort="Salesperson">Salesperson <span class="sort-icon">↕</span></th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <tr><td colspan="8"><div class="empty-state"><div class="empty-icon">⏳</div><p>Loading data…</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pagination">
+        <div class="pagination-info" id="pagination-info">—</div>
+        <div class="pagination-btns" id="pagination-btns"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
